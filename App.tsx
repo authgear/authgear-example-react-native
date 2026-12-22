@@ -37,8 +37,6 @@ function App(): React.JSX.Element {
       ) => {
         setSessionState(container.sessionState);
       },
-      //Empty WeChat support code to suppress error in older version of Authgear SDK
-      sendWechatAuthRequest: () => {},
     };
     return d;
   }, [setSessionState]);
