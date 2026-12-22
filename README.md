@@ -23,12 +23,22 @@ To run this example app, add the following URI to your Authgear client applicati
 
 - `com.authgear.example.rn://host/path`
 
+### Requirements
+
+- Node.js 22.11 or later
+- React Native 0.89.1 and `@authgear/react-native` 7.3.0 (installed by `npm install`)
+- iOS 15.1 or later
+- Android 7.0 (API level 24) or later
+
 To test the app on iOS or Android, run the following commands:
 **Install dependencies**
 ```
 npm install
-(cd ios && pod install)
+npx react-native spm update
 ```
+
+The iOS app uses Swift Package Manager, so you do not need CocoaPods or `pod install`. `npx react-native spm update` downloads React Native for iOS and sets up the Swift packages, which are not committed. Run it again after you upgrade React Native.
+
 **Run on iOS**
 ```
 npm run ios
