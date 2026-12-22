@@ -9,11 +9,11 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Alert,
   Button,
-  SafeAreaView,
   StatusBar,
   Text,
   View,
 } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import authgear, {
   Page,
   ReactNativeContainer,
@@ -112,30 +112,32 @@ function App(): React.JSX.Element {
   }, []);
 
   return (
-    <SafeAreaView>
-      <StatusBar />
-      <View style={{ justifyContent: "center", alignItems: "center" }}>
-        {!loggedIn ? (
-          <View>
-            <Text style={{ paddingTop: 50, paddingBottom: 16, fontSize: 40 }}>
-              Welcome
-            </Text>
-            <Button onPress={authenticate} title="Login" />
-          </View>
-        ) : (
-          <View>
-            <Text style={{ paddingTop: 50, paddingBottom: 16 }}>
-              Welcome User
-            </Text>
-            <Button onPress={logout} title="Logout" />
-            <View style={{ height: 8 }} />
-            <Button onPress={showUserInfo} title="Show User Info" />
-            <View style={{ height: 8 }} />
-            <Button onPress={openSettings} title="User Settings" />
-          </View>
-        )}
-      </View>
-    </SafeAreaView>
+    <SafeAreaProvider>
+      <SafeAreaView>
+        <StatusBar />
+        <View style={{ justifyContent: "center", alignItems: "center" }}>
+          {!loggedIn ? (
+            <View>
+              <Text style={{ paddingTop: 50, paddingBottom: 16, fontSize: 40 }}>
+                Welcome
+              </Text>
+              <Button onPress={authenticate} title="Login" />
+            </View>
+          ) : (
+            <View>
+              <Text style={{ paddingTop: 50, paddingBottom: 16 }}>
+                Welcome User
+              </Text>
+              <Button onPress={logout} title="Logout" />
+              <View style={{ height: 8 }} />
+              <Button onPress={showUserInfo} title="Show User Info" />
+              <View style={{ height: 8 }} />
+              <Button onPress={openSettings} title="User Settings" />
+            </View>
+          )}
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
