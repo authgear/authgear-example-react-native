@@ -28,7 +28,7 @@ function App(): React.JSX.Element {
     return authgear.sessionState;
   });
 
-  const loggedIn = sessionState === "AUTHENTICATED";
+  const loggedIn = sessionState === SessionState.Authenticated;
   const delegate = useMemo(() => {
     const d = {
       onSessionStateChange: (
@@ -53,7 +53,7 @@ function App(): React.JSX.Element {
     const sessionState = authgear.sessionState;
 
     // if user has an existing session, call SDK fetchUserInfo method to get the user's info and refresh access token when necessary
-    if (sessionState === "AUTHENTICATED") {
+    if (sessionState === SessionState.Authenticated) {
       await authgear.fetchUserInfo();
     }
   }, []);
